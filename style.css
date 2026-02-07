@@ -1,0 +1,328 @@
+:root {
+    --backgroundColor: oklch(0.16 0.02 265);
+    --textColor: oklch(0.78 0.03 255);
+    --clockColor: oklch(0.21 0.02 265);
+    --birthdayInputColor: oklch(0.87 0.01 255);
+    --weekBoxColor: oklch(0.38 0.03 255);
+    --weekBoxFilled: oklch(0.80 0.03 255);
+    --weekBoxCurrent: oklch(0.62 0.18 255);
+    --opacity: 50%;
+    --calendarWidth: 720px;
+    --labelWidth: 30px;
+    --gapRatio: 0.5;
+    --cellSize: calc((var(--calendarWidth) - var(--labelWidth)) / (52 + var(--gapRatio)));
+    --dotSize: calc(var(--cellSize) * 0.6);
+    --gapSize: calc(var(--cellSize) * var(--gapRatio));
+    --toggle-width: 84px;
+    --toggle-height: 40px;
+    --toggle-pad: 2px;
+    --toggle-border: 1px;
+    --toggle-knob: calc(var(--toggle-height) - (var(--toggle-pad) * 2) - (var(--toggle-border) * 2));
+    --toggle-transition: 0.5s ease;
+    --labelSize: 2.6vmin;
+    --labelSizeLarge: 3.4vmin;
+    --labelSizePortrait: 2.1vmax;
+    --labelSizeLargePortrait: 2.8vmax;
+}
+
+body {
+    margin: 0px;
+    background-color: var(--backgroundColor);
+    transition: background-color var(--toggle-transition), color var(--toggle-transition);
+}
+
+#layoutWrap {
+    padding: 4vh 0 4vh;
+    width: var(--calendarWidth);
+    min-width: var(--calendarWidth);
+    max-width: var(--calendarWidth);
+    margin: 0 auto;
+    box-sizing: border-box;
+    overflow: visible;
+    position: relative;
+}
+
+h1 {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size:3.3vmin;
+    word-spacing: 6px;
+    color: var(--textColor);
+    font-weight: 300;
+    text-justify: center;
+    text-align: left;
+    display: flex;
+    opacity: var(--opacity);
+    margin: 0;
+}
+
+h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    text-align: left;
+    display: flex;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+#weekTitleWrap {
+    background-color: transparent;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    opacity: 100%;
+    padding: 0;
+    margin-bottom: 3vh;
+}
+
+#themeToggleWrap {
+    position: fixed;
+    top: 4vh;
+    right: 4vh;
+    z-index: 5;
+}
+
+#calendarBody {
+    display: flex;
+    flex-direction: column;
+    width: var(--calendarWidth);
+    padding: 0;
+    justify-content: start;
+    align-content: start;
+}
+
+.yearRow {
+    display: grid;
+    grid-template-columns: var(--labelWidth) repeat(26, var(--cellSize)) var(--gapSize) repeat(26, var(--cellSize));
+    grid-template-rows: var(--cellSize);
+    align-items: center;
+    margin-bottom: calc(var(--cellSize) * 0.25);
+}
+
+#form {
+    opacity: 0%;
+    display: flex;
+    gap: 10px;
+    width: 420px;
+    padding: 0;
+    border-radius: 999px;
+    background-color: color-mix(in oklch, var(--clockColor) 70%, var(--backgroundColor));
+    border: 1px solid color-mix(in oklch, var(--textColor) 20%, transparent);
+    justify-content: center;
+    align-content: center;
+    margin: 0;
+    box-sizing: border-box;
+    padding: 8px;
+}
+
+#birthdate {
+    border: 0;
+    border-radius: 999px;
+    width: 100%;
+    height: 44px;
+    background-color: color-mix(in oklch, var(--backgroundColor) 65%, var(--birthdayInputColor));
+    text-align: center;
+    font-size: 16px;
+    color: var(--textColor);
+    outline: none;
+    padding: 0 14px;
+}
+
+#submit {
+    display: grid;
+    border: 0px;
+    border-radius: 999px;
+    width: 140px;
+    height: 44px;
+    background-color: color-mix(in oklch, var(--weekBoxCurrent) 85%, var(--backgroundColor));
+    color: color-mix(in oklch, var(--backgroundColor) 85%, var(--textColor));
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.checkbox {
+    margin: 0 10px 0 0;
+}
+
+.checkboxContainer {
+    display: flex;
+    border: 1px solid color-mix(in oklch, var(--textColor) 20%, transparent);
+    border-radius: 12px;
+    width: 100%;
+    height: 52px;
+    background-color: color-mix(in oklch, var(--backgroundColor) 60%, var(--birthdayInputColor));
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+    padding: 0 14px;
+    box-sizing: border-box;
+}
+
+.hidden {
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.toggle-wrapper {
+    display: block;
+    width: var(--toggle-width);
+    margin: 0 auto;
+}
+
+.toggle {
+    height: var(--toggle-height);
+    width: var(--toggle-width);
+    background: color-mix(in oklch, var(--textColor) 35%, var(--backgroundColor));
+    border-radius: 999px;
+    padding: var(--toggle-pad);
+    position: relative;
+    cursor: pointer;
+    transition: background var(--toggle-transition);
+    border: var(--toggle-border) solid color-mix(in oklch, var(--textColor) 25%, transparent);
+    box-sizing: border-box;
+}
+
+.toggle::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(var(--toggle-pad) + var(--toggle-border));
+    height: var(--toggle-knob);
+    width: var(--toggle-knob);
+    background: color-mix(in oklch, var(--backgroundColor) 90%, var(--textColor));
+    border-radius: 999px;
+    transform: translateY(-50%);
+    transition: left var(--toggle-transition), transform var(--toggle-transition), background var(--toggle-transition);
+}
+
+.toggle.enabled::before {
+    transform: translateY(-50%);
+    left: calc(100% - var(--toggle-pad) - var(--toggle-border) - var(--toggle-knob));
+}
+
+.toggle-input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.toggle::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(var(--toggle-pad) + var(--toggle-border));
+    width: calc(var(--toggle-knob) * 0.6);
+    height: calc(var(--toggle-knob) * 0.6);
+    background-color: color-mix(in oklch, var(--textColor) 90%, transparent);
+    -webkit-mask-image: url("images/moon.svg");
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-image: url("images/moon.svg");
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    transform: translate(
+        calc((var(--toggle-knob) - (var(--toggle-knob) * 0.6)) / 2),
+        -50%
+    );
+    transition: left var(--toggle-transition), transform var(--toggle-transition), background-color var(--toggle-transition), -webkit-mask-image var(--toggle-transition), mask-image var(--toggle-transition), opacity var(--toggle-transition);
+}
+
+.toggle.enabled::after {
+    left: calc(100% - var(--toggle-pad) - var(--toggle-border) - var(--toggle-knob));
+    background-color: var(--weekBoxCurrent);
+    -webkit-mask-image: url("images/sun.svg");
+    mask-image: url("images/sun.svg");
+    transform: translate(
+        calc((var(--toggle-knob) - (var(--toggle-knob) * 0.6)) / 2),
+        -50%
+    );
+}
+
+.weekBox {
+    background-color: var(--weekBoxColor);
+    width: var(--dotSize);
+    height: var(--dotSize);
+    opacity: var(--opacity);
+    border-radius: 2px;
+    align-self: center;
+    justify-self: center;
+    position: relative;
+}
+
+.weekBoxFilled {
+    background-color: var(--weekBoxFilled);
+    width: var(--dotSize);
+    height: var(--dotSize);
+    opacity: 100%;
+    border-radius: 2px;
+    align-self: center;
+    justify-self: center;
+    position: relative;
+}
+
+.weekBoxCurrent {
+    background-color: var(--weekBoxCurrent);
+    width: var(--dotSize);
+    height: var(--dotSize);
+    opacity: 100%;
+    border-radius: 2px;
+    align-self: center;
+    justify-self: center;
+    position: relative;
+}
+
+.weekBoxSpacer {
+    width: var(--dotSize);
+    height: var(--dotSize);
+}
+
+.weekGap {
+    width: var(--gapSize);
+    height: var(--dotSize);
+}
+
+.yearLabel {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: calc(var(--dotSize) * 1.6);
+    color: var(--textColor);
+    opacity: 80%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 0;
+    grid-column: 1;
+    grid-row: 1;
+    line-height: 1;
+}
+
+.yearLabelLarge {
+    font-size: calc(var(--dotSize) * 2.1);
+    color: var(--weekBoxFilled);
+    opacity: 100%;
+    font-weight: 500;
+}
+
+@media screen and (orientation: portrait) {
+    #calendarBody {
+        width: var(--calendarWidth);
+    }
+    .yearRow {
+        grid-template-columns: var(--labelWidth) repeat(52, var(--cellSize)) var(--cellSize);
+        grid-template-rows: var(--cellSize);
+    }
+}
+
+
+::-webkit-calendar-picker-indicator{
+    visibility: hidden;
+    width: 0;
+}
